@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chili's Plaza San Luis · Build Your Plate</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f4f5f7;
+    }
+    /* Accesibilidad: Texto Grande */
+    body.large-text {
+      font-size: 118%;
+    }
+    body.large-text .text-xs { font-size: 0.88rem !important; }
+    body.large-text .text-sm { font-size: 1.05rem !important; }
+    body.large-text .text-base { font-size: 1.2rem !important; }
+    body.large-text .text-lg { font-size: 1.38rem !important; }
+
+    /* Accesibilidad: Alto Contraste */
+    body.high-contrast {
+      background-color: #000000 !important;
+      color: #ffffff !important;
+    }
+    body.high-contrast .app-shell {
+      background-color: #0a0a0a !important;
+      border: 2px solid #facc15 !important;
+    }
+    body.high-contrast .card-surface {
+      background-color: #141414 !important;
+      border-color: #facc15 !important;
+      color: #ffffff !important;
+    }
+    body.high-contrast .muted-text {
+      color: #fde047 !important;
+    }
+    body.high-contrast .primary-cta {
+      background-color: #facc15 !important;
+      color: #000000 !important;
+      border: 2px solid #ffffff !important;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="text-slate-900 antialiased selection:bg-red-600 selection:text-white">
+
+  <!-- Contenedor tipo App Móvil Responsiva -->
+  <div class="app-shell max-w-md mx-auto min-h-screen bg-white shadow-2xl relative flex flex-col pb-28">
+
+    <!-- Header Unificado (Sede Plaza San Luis · Mesa 14 · Mesero Carlos R.) -->
+    <header class="sticky top-0 z-30 bg-[#C8102E] text-white shadow-md">
+      <div class="px-4 py-2.5 flex items-center justify-between border-b border-red-800/60">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-white text-[#C8102E] flex items-center justify-center font-extrabold text-xl shadow-sm">
+            🌶️
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="font-extrabold tracking-tight text-base leading-none">CHILI'S MÉXICO</span>
+              <span class="text-[10px] font-bold uppercase bg-emerald-500 text-white px-1.5 py-0.5 rounded">QR Vivo</span>
+            </div>
+            <p class="text-xs text-red-100 font-medium mt-0.5" data-i18n="headerMeta">
+              Plaza San Luis · Mesa 14 · Mesero: Carlos R.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <!-- Selector ES / EN -->
+          <button id="btnLang" onclick="toggleLang()" class="px-2.5 py-1.5 rounded-lg bg-red-900/60 hover:bg-red-900 text-xs font-bold border border-red-400/30 transition">
+            ES / EN
+          </button>
+          <!-- Toggle Accesibilidad -->
+          <button onclick="toggleModal('modalA11y')" aria-label="Accesibilidad" class="p-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-extrabold border border-white/25 transition" title="Accesibilidad">
+            AA
+          </button>
+          <!-- Carrito -->
+          <button onclick="openCheckout()" class="relative p-1.5 rounded-lg bg-white text-[#C8102E] font-bold shadow-sm hover:bg-red-50 transition">
+            🛒
+            <span id="cartBadge" class="absolute -top-1.5 -right-1.5 bg-amber-400 text-slate-950 text-[10px] font-extrabold w-4 h-4 rounded-full flex items-center justify-center">
+              0
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Barra de Categorías -->
+      <nav class="bg-white text-slate-700 px-3 py-2 flex gap-2 overflow-x-auto no-scrollbar border-b border-slate-200">
+        <button onclick="filterCategory('all')" data-cat="all" class="cat-btn active shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-[#C8102E] text-white transition" data-i18n="catAll">
+          Todo
+        </button>
+        <button onclick="filterCategory('burgers')" data-cat="burgers" class="cat-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition" data-i18n="catBurgers">
+          Big Mouth Burgers
+        </button>
+        <button onclick="filterCategory('appetizers')" data-cat="appetizers" class="cat-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition" data-i18n="catAppetizers">
+          Entradas
+        </button>
+        <button onclick="filterCategory('texmex')" data-cat="texmex" class="cat-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition" data-i18n="catTexMex">
+          Fajitas & Tex-Mex
+        </button>
+        <button onclick="filterCategory('drinks')" data-cat="drinks" class="cat-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition" data-i18n="catDrinks">
+          Margaritas & Bebidas
+        </button>
+      </nav>
+    </header>
+
+    <!-- Aviso Sanitario NOM-251-SSA1-2009 + Filtros Informativos de Receta Base (Criterio 25) -->
+    <section class="px-4 pt-3 pb-2 bg-amber-50/80 border-b border-amber-200 card-surface">
+      <div class="flex items-start gap-2.5 bg-amber-100/90 border border-amber-300 rounded-xl p-2.5 text-amber-950">
+        <span class="text-base leading-none mt-0.5">⚠️</span>
+        <div class="text-[11px] leading-snug">
+          <span class="font-bold" data-i18n="safetyTitle">Aviso de Inocuidad (NOM-251-SSA1-2009):</span>
+          <span data-i18n="safetyBody">Nuestros platillos se preparan en cocinas compartidas donde se manipulan gluten, lácteos, nueces, soya y mariscos.</span>
+          <button onclick="toggleModal('modalSafety')" class="underline font-bold ml-1 text-[#C8102E]" data-i18n="safetyMore">Ver protocolo</button>
+        </div>
+      </div>
+
+      <!-- Chips Informativos por Receta Base -->
+      <div class="mt-2.5">
+        <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5 muted-text" data-i18n="filterLabel">
+          Filtros informativos de receta base:
+        </p>
+        <div class="flex flex-wrap gap-1.5">
+          <button onclick="toggleIngredientFilter('noGluten')" id="chip-noGluten" class="filter-chip px-2.5 py-1 rounded-full text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:border-[#C8102E] transition" data-i18n="fNoGluten">
+            🌾 Receta sin gluten añadido
+          </button>
+          <button onclick="toggleIngredientFilter('noDairy')" id="chip-noDairy" class="filter-chip px-2.5 py-1 rounded-full text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:border-[#C8102E] transition" data-i18n="fNoDairy">
+            🥛 Receta sin lácteos
+          </button>
+          <button onclick="toggleIngredientFilter('noNuts')" id="chip-noNuts" class="filter-chip px-2.5 py-1 rounded-full text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:border-[#C8102E] transition" data-i18n="fNoNuts">
+            🥜 Receta sin nueces
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Banner Destacado Build Your Plate -->
+    <section class="px-4 pt-3">
+      <div class="rounded-2xl bg-gradient-to-r from-slate-900 via-slate-800 to-[#8B0D22] text-white p-4 shadow-md flex items-center justify-between">
+        <div class="pr-2">
+          <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full mb-1">
+            Build Your Plate
+          </span>
+          <h1 class="text-base font-extrabold leading-tight" data-i18n="heroTitle">
+            Arma tu platillo a tu gusto sin esperas
+          </h1>
+          <p class="text-xs text-slate-200 mt-1" data-i18n="heroSub">
+            Elige término, guarnición y exclusiones con precio exacto antes de enviar a cocina.
+          </p>
+        </div>
+        <button onclick="openBuilder('oldtimer')" class="shrink-0 bg-white text-[#C8102E] font-extrabold text-xs px-3 py-2.5 rounded-xl shadow hover:bg-red-50 transition" data-i18n="heroBtn">
+          Personalizar →
+        </button>
+      </div>
+    </section>
+
+    <!-- Listado Dinámico de Platillos -->
+    <main class="px-4 pt-4 flex-1">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-sm font-extrabold uppercase tracking-wide text-slate-700 muted-text" data-i18n="menuHeading">
+          Carta Interactiva · Precios con IVA
+        </h2>
+        <span id="itemsCount" class="text-xs font-semibold text-slate-500 muted-text">6 platillos</span>
+      </div>
+
+      <div id="menuGrid" class="space-y-3">
+        <!-- Renderizado dinámico por JS -->
+      </div>
+    </main>
+
+    <!-- Botón Flotante Permanente de Asistencia Humana (High Touch) -->
+    <div class="fixed bottom-0 left-0 right-0 z-30 pointer-events-none">
+      <div class="max-w-md mx-auto px-4 pb-3 pt-2 bg-gradient-to-t from-white via-white/95 to-transparent pointer-events-auto flex gap-2">
+        <button onclick="callWaiter()" class="flex-1 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs py-3 px-3 rounded-xl shadow-lg flex items-center justify-center gap-2 border border-slate-700 transition">
+          <span>🔔</span>
+          <span data-i18n="callWaiterBtn">Necesito ayuda de mi mesero (Carlos R.)</span>
+        </button>
+        <button id="floatingOrderBtn" onclick="openCheckout()" class="hidden primary-cta bg-[#C8102E] hover:bg-red-700 text-white font-extrabold text-xs py-3 px-4 rounded-xl shadow-lg items-center gap-1.5 transition">
+          <span data-i18n="viewOrderBtn">Ver Orden</span>
+          <span id="floatingTotal">$0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- MODAL 1: Configurador Paso a Paso BUILD YOUR PLATE -->
+    <div id="modalBuilder" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-xs flex items-end sm:items-center justify-center">
+      <div class="card-surface bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+        <!-- Top -->
+        <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50 card-surface">
+          <div>
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#C8102E]">Build Your Plate · Paso a Paso</span>
+            <h3 id="builderTitle" class="text-lg font-extrabold leading-tight">Oldtimer Burger</h3>
+            <p class="text-xs text-slate-500 muted-text">Chili's Plaza San Luis · Mesa 14</p>
+          </div>
+          <button onclick="toggleModal('modalBuilder')" class="w-8 h-8 rounded-full bg-slate-200 text-slate-700 font-bold flex items-center justify-center hover:bg-slate-300">✕</button>
+        </div>
+
+        <!-- Cuerpo Scrollable del Configurador -->
+        <div class="p-5 overflow-y-auto space-y-5 flex-1">
+          <!-- Descripción base -->
+          <div class="flex gap-3 items-center bg-slate-50 p-3 rounded-2xl border border-slate-200/80 card-surface">
+            <div id="builderEmoji" class="text-4xl">🍔</div>
+            <div>
+              <p id="builderDesc" class="text-xs text-slate-600 leading-relaxed muted-text"></p>
+              <p class="text-sm font-extrabold text-[#C8102E] mt-1">
+                Base: $<span id="builderBasePrice">239</span>.00 MXN
+              </p>
+            </div>
+          </div>
+
+          <!-- Paso 1: Término (si aplica) -->
+          <div id="stepDoneness">
+            <div class="flex items-center justify-between mb-2">
+              <label class="text-xs font-extrabold uppercase tracking-wide text-slate-800 muted-text">1. Término de la carne</label>
+              <span class="text-[10px] font-bold bg-red-100 text-[#C8102E] px-2 py-0.5 rounded-full">Obligatorio</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" onclick="selectDoneness('Medio')" data-doneness="Medio" class="doneness-opt p-2.5 rounded-xl border-2 border-slate-200 text-center text-xs font-bold transition">
+                🥩<br>Medio
+              </button>
+              <button type="button" onclick="selectDoneness('Tres cuartos (3/4)')" data-doneness="Tres cuartos (3/4)" class="doneness-opt p-2.5 rounded-xl border-2 border-[#C8102E] bg-red-50 text-[#C8102E] text-center text-xs font-bold transition">
+                🔥<br>Tres cuartos
+              </button>
+              <button type="button" onclick="selectDoneness('Bien cocido')" data-doneness="Bien cocido" class="doneness-opt p-2.5 rounded-xl border-2 border-slate-200 text-center text-xs font-bold transition">
+                🍖<br>Bien cocido
+              </button>
+            </div>
+          </div>
+
+          <!-- Paso 2: Acompañamiento / Guarnición (si aplica) -->
+          <div id="stepSide">
+            <div class="flex items-center justify-between mb-2">
+              <label class="text-xs font-extrabold uppercase tracking-wide text-slate-800 muted-text">2. Acompañamiento</label>
+              <span class="text-[10px] font-bold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">Elige 1</span>
+            </div>
+            <div class="space-y-2">
+              <button type="button" onclick="selectSide('Papas a la francesa', 0)" data-side="Papas a la francesa" class="side-opt w-full p-3 rounded-xl border-2 border-[#C8102E] bg-red-50 flex items-center justify-between text-xs font-bold transition">
+                <span>🍟 Papas a la francesa</span>
+                <span class="text-emerald-700 font-extrabold">Incluido</span>
+              </button>
+              <button type="button" onclick="selectSide('Elote dulce', 0)" data-side="Elote dulce" class="side-opt w-full p-3 rounded-xl border-2 border-slate-200 flex items-center justify-between text-xs font-bold transition">
+                <span>🌽 Elote dulce</span>
+                <span class="text-emerald-700 font-extrabold">Incluido</span>
+              </button>
+              <button type="button" onclick="selectSide('Ensalada César', 15)" data-side="Ensalada César" class="side-opt w-full p-3 rounded-xl border-2 border-slate-200 flex items-center justify-between text-xs font-bold transition">
+                <span>🥗 Ensalada César</span>
+                <span class="text-[#C8102E] font-extrabold">+$15.00 MXN</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Paso 3: Exclusiones Rápidas -->
+          <div id="stepExclusions">
+            <div class="flex items-center justify-between mb-2">
+              <label class="text-xs font-extrabold uppercase tracking-wide text-slate-800 muted-text">3. Exclusiones rápidas (Opcional)</label>
+              <span class="text-[10px] font-bold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">Selección múltiple</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" onclick="toggleExclusion('Sin cebolla')" data-excl="Sin cebolla" class="excl-opt p-2.5 rounded-xl border-2 border-slate-200 text-center text-xs font-bold transition">
+                🧅🚫<br>Sin cebolla
+              </button>
+              <button type="button" onclick="toggleExclusion('Sin pepinillos')" data-excl="Sin pepinillos" class="excl-opt p-2.5 rounded-xl border-2 border-slate-200 text-center text-xs font-bold transition">
+                🥒🚫<br>Sin pepinillos
+              </button>
+              <button type="button" onclick="toggleExclusion('Sin aderezo')" data-excl="Sin aderezo" class="excl-opt p-2.5 rounded-xl border-2 border-slate-200 text-center text-xs font-bold transition">
+                🧴🚫<br>Sin aderezo
+              </button>
+            </div>
+          </div>
+
+          <!-- Nota adicional a cocina -->
+          <div>
+            <label class="block text-xs font-extrabold uppercase tracking-wide text-slate-800 mb-1.5 muted-text">Notas adicionales para KDS Cocina</label>
+            <input id="builderNote" type="text" placeholder="Ej. Aderezo a un lado, sin picante..." class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:border-[#C8102E] text-slate-900" />
+          </div>
+        </div>
+
+        <!-- Footer Configurador -->
+        <div class="p-4 border-t border-slate-200 bg-slate-50 card-surface">
+          <div class="flex items-center justify-between mb-2.5">
+            <span class="text-xs font-bold text-slate-600 muted-text">Subtotal platillo (IVA incluido):</span>
+            <span class="text-lg font-extrabold text-[#C8102E]">$<span id="builderTotalPrice">239</span>.00 MXN</span>
+          </div>
+          <button onclick="addConfiguredItem()" class="primary-cta w-full bg-[#C8102E] hover:bg-red-700 text-white font-extrabold text-sm py-3 rounded-xl shadow-md transition">
+            Agregar a mi orden · $<span id="builderBtnPrice">239</span>.00 MXN
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL 2: Resumen Transparente y Envío (Pantalla 4 Unificada) -->
+    <div id="modalCheckout" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-xs flex items-end sm:items-center justify-center">
+      <div class="card-surface bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50 card-surface">
+          <div>
+            <h3 class="text-base font-extrabold">Resumen de Orden</h3>
+            <p class="text-xs font-semibold text-[#C8102E]">Chili's Plaza San Luis · Mesa 14 · Mesero: Carlos R.</p>
+          </div>
+          <button onclick="toggleModal('modalCheckout')" class="w-8 h-8 rounded-full bg-slate-200 text-slate-700 font-bold flex items-center justify-center">✕</button>
+        </div>
+
+        <div class="p-5 overflow-y-auto flex-1 space-y-4">
+          <div id="cartList" class="space-y-3">
+            <!-- Items del carrito -->
+          </div>
+
+          <!-- Divisor de cuenta entre comensales -->
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 card-surface">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-slate-700 muted-text">👥 Dividir cuenta entre comensales:</span>
+              <div class="flex items-center gap-2">
+                <button onclick="changeSplit(-1)" class="w-7 h-7 rounded-lg bg-slate-200 text-slate-800 font-extrabold">-</button>
+                <span id="splitCount" class="text-sm font-extrabold w-5 text-center">1</span>
+                <button onclick="changeSplit(1)" class="w-7 h-7 rounded-lg bg-slate-200 text-slate-800 font-extrabold">+</button>
+              </div>
+            </div>
+            <p class="text-xs text-slate-600 mt-2 muted-text">
+              Total por persona: <strong class="text-slate-900 muted-text" id="splitAmount">$0.00 MXN</strong>
+            </p>
+          </div>
+
+          <!-- Totales -->
+          <div class="border-t border-slate-200 pt-3 space-y-1">
+            <div class="flex justify-between text-xs text-slate-500 muted-text">
+              <span>Método de pago:</span>
+              <span class="font-bold text-slate-700 muted-text">En mesa / caja al finalizar</span>
+            </div>
+            <div class="flex justify-between items-baseline pt-1">
+              <span class="text-sm font-extrabold">Total Final (IVA incluido):</span>
+              <span id="checkoutTotal" class="text-xl font-extrabold text-[#C8102E]">$0.00 MXN</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-4 border-t border-slate-200 bg-slate-50 space-y-2 card-surface">
+          <button onclick="submitOrder('kds')" class="primary-cta w-full bg-[#C8102E] hover:bg-red-700 text-white font-extrabold text-sm py-3 rounded-xl shadow-md transition">
+            Enviar orden directo a cocina (KDS)
+          </button>
+          <button onclick="submitOrder('waiter')" class="w-full bg-white hover:bg-red-50 text-[#C8102E] border-2 border-[#C8102E] font-extrabold text-xs py-2.5 rounded-xl transition">
+            Guardar en carrito y revisar con mi mesero
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL 3: Accesibilidad -->
+    <div id="modalA11y" class="fixed inset-0 z-50 hidden bg-slate-950/70 flex items-center justify-center p-4">
+      <div class="card-surface bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-extrabold">Opciones de Accesibilidad</h3>
+          <button onclick="toggleModal('modalA11y')" class="w-8 h-8 rounded-full bg-slate-200 text-slate-700 font-bold">✕</button>
+        </div>
+        <p class="text-xs text-slate-600 muted-text">
+          En Chili's Plaza San Luis también contamos con 6 menús impresos (incluyendo letra grande 16 pt) y atención directa de tu mesero Carlos R.
+        </p>
+        <div class="space-y-2.5">
+          <button onclick="toggleLargeText()" id="btnLargeText" class="w-full p-3 rounded-xl border-2 border-slate-200 flex items-center justify-between text-xs font-bold">
+            <span>🔠 Texto Grande (+18%)</span>
+            <span id="statusLargeText" class="text-slate-400">Desactivado</span>
+          </button>
+          <button onclick="toggleHighContrast()" id="btnHighContrast" class="w-full p-3 rounded-xl border-2 border-slate-200 flex items-center justify-between text-xs font-bold">
+            <span>🌗 Alto Contraste</span>
+            <span id="statusHighContrast" class="text-slate-400">Desactivado</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL 4: Protocolo Sanitario NOM-251-SSA1-2009 -->
+    <div id="modalSafety" class="fixed inset-0 z-50 hidden bg-slate-950/70 flex items-center justify-center p-4">
+      <div class="card-surface bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-extrabold text-amber-800">⚠️ Protocolo de Alérgenos e Inocuidad</h3>
+          <button onclick="toggleModal('modalSafety')" class="w-8 h-8 rounded-full bg-slate-200 text-slate-700 font-bold">✕</button>
+        </div>
+        <p class="text-xs text-slate-700 leading-relaxed muted-text">
+          Conforme a la <strong>NOM-251-SSA1-2009</strong>, los filtros de esta aplicación indican únicamente ingredientes de la receta base y <strong>no garantizan ausencia absoluta de trazas</strong> por contaminación cruzada en parrillas o freidoras compartidas.
+        </p>
+        <p class="text-xs text-slate-700 leading-relaxed muted-text">
+          Si padeces alguna alergia alimentaria severa (anafilaxia), presiona el botón para notificar al Gerente de Cocina y a tu mesero <strong>Carlos R.</strong> en la Mesa 14.
+        </p>
+        <button onclick="toggleModal('modalSafety'); callWaiter(true)" class="primary-cta w-full bg-[#C8102E] text-white font-extrabold text-xs py-3 rounded-xl">
+          🔔 Activar Protocolo Presencial en Mesa 14
+        </button>
+      </div>
+    </div>
+
+    <!-- Toast de Notificación -->
+    <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-900 text-white text-xs font-bold px-4 py-3 rounded-2xl shadow-xl border border-slate-700 max-w-xs text-center">
+    </div>
+
+  </div>
+
+  <script>
+    // Base de datos de platillos (Chili's Plaza San Luis)
+    const menuItems = [
+      {
+        id: 'oldtimer',
+        category: 'burgers',
+        name: 'Oldtimer Burger',
+        price: 239,
+        emoji: '🍔',
+        customizable: true,
+        hasDoneness: true,
+        hasSide: true,
+        tags: ['noNuts'],
+        descEs: 'Classic American Burger con 200g de carne de res, queso cheddar, lechuga, tomate, cebolla y pepinillos. Incluye guarnición.',
+        descEn: 'Classic American Burger with 200g beef patty, cheddar cheese, lettuce, tomato, onion and pickles. Includes side.'
+      },
+      {
+        id: 'baconRancher',
+        category: 'burgers',
+        name: 'Bacon Rancher Burger',
+        price: 279,
+        emoji: '🥓',
+        customizable: true,
+        hasDoneness: true,
+        hasSide: true,
+        tags: ['noNuts'],
+        descEs: '200g de carne de res con tocino ahumado, queso cheddar, cebolla caramelizada y aderezo ranch. Incluye guarnición.',
+        descEn: '200g beef patty with smoked bacon, cheddar cheese, caramelized onions and ranch dressing. Includes side.'
+      },
+      {
+        id: 'boneless',
+        category: 'appetizers',
+        name: 'Boneless Buffalo Wings',
+        price: 215,
+        emoji: '🍗',
+        customizable: true,
+        hasDoneness: false,
+        hasSide: false,
+        tags: ['noNuts'],
+        descEs: 'Pechuga de pollo empanizada bañada en salsa Buffalo o BBQ, servida con apio fresco y aderezo Blue Cheese.',
+        descEn: 'Hand-breaded chicken breast tossed in Buffalo or BBQ sauce, served with fresh celery and Blue Cheese dressing.'
+      },
+      {
+        id: 'fajitas',
+        category: 'texmex',
+        name: 'Sizzling Chicken Fajitas',
+        price: 289,
+        emoji: '🥘',
+        customizable: true,
+        hasDoneness: false,
+        hasSide: true,
+        tags: ['noGluten', 'noDairy', 'noNuts'],
+        descEs: 'Pechuga de pollo marinada a la parrilla sobre cama de pimientos y cebolla asada. Servida con tortillas de maíz y pico de gallo.',
+        descEn: 'Grilled marinated chicken breast over sizzling bell peppers and onions. Served with corn tortillas and pico de gallo.'
+      },
+      {
+        id: 'ribs',
+        category: 'texmex',
+        name: 'Baby Back Ribs (Half Rack)',
+        price: 319,
+        emoji: '🍖',
+        customizable: true,
+        hasDoneness: false,
+        hasSide: true,
+        tags: ['noGluten', 'noDairy', 'noNuts'],
+        descEs: 'Costillas de cerdo cocidas lentamente y glaseadas con salsa Original BBQ de la casa. Incluye guarnición a elegir.',
+        descEn: 'Slow-cooked pork ribs glazed with house Original BBQ sauce. Includes choice of side.'
+      },
+      {
+        id: 'margarita',
+        category: 'drinks',
+        name: 'Presidente Margarita',
+        price: 149,
+        emoji: '🍹',
+        customizable: false,
+        hasDoneness: false,
+        hasSide: false,
+        tags: ['noGluten', 'noDairy', 'noNuts'],
+        descEs: 'Nuestra emblemática margarita agitada a mano con tequila reposado, brandy Presidente y licor de naranja con borde de sal.',
+        descEn: 'Our signature hand-shaken margarita with reposado tequila, Presidente brandy and orange liqueur with salted rim.'
+      }
+    ];
+
+    let currentLang = 'es';
+    let activeCategory = 'all';
+    let activeFilters = { noGluten: false, noDairy: false, noNuts: false };
+    let cart = [];
+    let splitPeople = 1;
+
+    // Estado del configurador Build Your Plate
+    let builderState = {
+      item: null,
+      doneness: 'Tres cuartos (3/4)',
+      side: 'Papas a la francesa',
+      sideExtra: 0,
+      exclusions: []
+    };
+
+    const i18n = {
+      es: {
+        headerMeta: 'Plaza San Luis · Mesa 14 · Mesero: Carlos R.',
+        catAll: 'Todo',
+        catBurgers: 'Big Mouth Burgers',
+        catAppetizers: 'Entradas',
+        catTexMex: 'Fajitas & Tex-Mex',
+        catDrinks: 'Margaritas & Bebidas',
+        safetyTitle: 'Aviso de Inocuidad (NOM-251-SSA1-2009):',
+        safetyBody: 'Nuestros platillos se preparan en cocinas compartidas donde se manipulan gluten, lácteos, nueces, soya y mariscos.',
+        safetyMore: 'Ver protocolo',
+        filterLabel: 'Filtros informativos de receta base:',
+        fNoGluten: '🌾 Receta sin gluten añadido',
+        fNoDairy: '🥛 Receta sin lácteos',
+        fNoNuts: '🥜 Receta sin nueces',
+        heroTitle: 'Arma tu platillo a tu gusto sin esperas',
+        heroSub: 'Elige término, guarnición y exclusiones con precio exacto antes de enviar a cocina.',
+        heroBtn: 'Personalizar →',
+        menuHeading: 'Carta Interactiva · Precios con IVA',
+        callWaiterBtn: 'Necesito ayuda de mi mesero (Carlos R.)',
+        viewOrderBtn: 'Ver Orden'
+      },
+      en: {
+        headerMeta: 'Plaza San Luis · Table 14 · Server: Carlos R.',
+        catAll: 'All',
+        catBurgers: 'Big Mouth Burgers',
+        catAppetizers: 'Appetizers',
+        catTexMex: 'Fajitas & Tex-Mex',
+        catDrinks: 'Margaritas & Drinks',
+        safetyTitle: 'Food Safety Notice (NOM-251-SSA1-2009):',
+        safetyBody: 'Dishes are prepared in shared kitchens handling gluten, dairy, nuts, soy and shellfish.',
+        safetyMore: 'View protocol',
+        filterLabel: 'Informational base-recipe filters:',
+        fNoGluten: '🌾 No added gluten recipe',
+        fNoDairy: '🥛 Dairy-free base recipe',
+        fNoNuts: '🥜 Nut-free base recipe',
+        heroTitle: 'Build your plate your way with zero wait',
+        heroSub: 'Choose doneness, side and exclusions with transparent pricing before sending to kitchen.',
+        heroBtn: 'Customize →',
+        menuHeading: 'Interactive Menu · Tax Included',
+        callWaiterBtn: 'I need help from my server (Carlos R.)',
+        viewOrderBtn: 'View Order'
+      }
+    };
+
+    function renderMenu() {
+      const grid = document.getElementById('menuGrid');
+      const filtered = menuItems.filter(item => {
+        if (activeCategory !== 'all' && item.category !== activeCategory) return false;
+        if (activeFilters.noGluten && !item.tags.includes('noGluten')) return false;
+        if (activeFilters.noDairy && !item.tags.includes('noDairy')) return false;
+        if (activeFilters.noNuts && !item.tags.includes('noNuts')) return false;
+        return true;
+      });
+
+      document.getElementById('itemsCount').textContent = `${filtered.length} ${currentLang === 'es' ? 'platillos' : 'items'}`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="p-6 text-center text-xs text-slate-500 bg-slate-50 rounded-2xl border border-slate-200">
+          ${currentLang === 'es' ? 'No hay platillos con esa combinación de filtros. Consulta a tu mesero Carlos R.' : 'No dishes match those filters. Ask your server Carlos R.'}
+        </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => `
+        <article class="card-surface bg-white border border-slate-200 rounded-2xl p-3.5 shadow-xs flex gap-3.5 items-start hover:border-red-300 transition">
+          <div class="w-16 h-16 rounded-2xl bg-slate-100 flex items-center justify-center text-3xl shrink-0">
+            ${item.emoji}
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="font-extrabold text-sm text-slate-900 leading-snug muted-text">${item.name}</h3>
+              <span class="font-extrabold text-sm text-[#C8102E] shrink-0">$${item.price}</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-1 line-clamp-2 muted-text">
+              ${currentLang === 'es' ? item.descEs : item.descEn}
+            </p>
+            <div class="mt-2.5 flex items-center justify-between gap-2">
+              <div class="flex flex-wrap gap-1">
+                ${item.tags.includes('noGluten') ? '<span class="text-[10px] bg-emerald-50 text-emerald-700 border border-emerald-200 px-1.5 py-0.5 rounded font-semibold">Sin gluten añadido</span>' : ''}
+                ${item.tags.includes('noDairy') ? '<span class="text-[10px] bg-sky-50 text-sky-700 border border-sky-200 px-1.5 py-0.5 rounded font-semibold">Sin lácteos</span>' : ''}
+              </div>
+              ${item.customizable
+                ? `<button onclick="openBuilder('${item.id}')" class="primary-cta shrink-0 bg-[#C8102E] hover:bg-red-700 text-white text-xs font-bold px-3 py-1.5 rounded-xl transition">
+                    ${currentLang === 'es' ? 'Build Your Plate' : 'Customize'}
+                  </button>`
+                : `<button onclick="quickAdd('${item.id}')" class="primary-cta shrink-0 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-3 py-1.5 rounded-xl transition">
+                    + ${currentLang === 'es' ? 'Agregar' : 'Add'}
+                  </button>`
+              }
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function filterCategory(cat) {
+      activeCategory = cat;
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.className = 'cat-btn active shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-[#C8102E] text-white transition';
+        } else {
+          btn.className = 'cat-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+        }
+      });
+      renderMenu();
+    }
+
+    function toggleIngredientFilter(key) {
+      activeFilters[key] = !activeFilters[key];
+      const chip = document.getElementById(`chip-${key}`);
+      if (activeFilters[key]) {
+        chip.classList.remove('bg-white', 'text-slate-700', 'border-slate-300');
+        chip.classList.add('bg-[#C8102E]', 'text-white', 'border-[#C8102E]');
+      } else {
+        chip.classList.add('bg-white', 'text-slate-700', 'border-slate-300');
+        chip.classList.remove('bg-[#C8102E]', 'text-white', 'border-[#C8102E]');
+      }
+      renderMenu();
+    }
+
+    function openBuilder(itemId) {
+      const item = menuItems.find(i => i.id === itemId);
+      if (!item) return;
+
+      builderState = {
+        item,
+        doneness: 'Tres cuartos (3/4)',
+        side: 'Papas a la francesa',
+        sideExtra: 0,
+        exclusions: []
+      };
+
+      document.getElementById('builderTitle').textContent = item.name;
+      document.getElementById('builderEmoji').textContent = item.emoji;
+      document.getElementById('builderDesc').textContent = currentLang === 'es' ? item.descEs : item.descEn;
+      document.getElementById('builderBasePrice').textContent = item.price;
+      document.getElementById('builderNote').value = '';
+
+      document.getElementById('stepDoneness').classList.toggle('hidden', !item.hasDoneness);
+      document.getElementById('stepSide').classList.toggle('hidden', !item.hasSide);
+
+      // Reset UI selections
+      selectDoneness('Tres cuartos (3/4)');
+      selectSide('Papas a la francesa', 0);
+      document.querySelectorAll('.excl-opt').forEach(b => {
+        b.className = 'excl-opt p-2.5 rounded-xl border-2 border-slate-200 text-center text-xs font-bold transition';
+      });
+
+      updateBuilderPrice();
+      toggleModal('modalBuilder', true);
+    }
+
+    function selectDoneness(val) {
+      builderState.doneness = val;
+      document.querySelectorAll('.doneness-opt').forEach(btn => {
+        if (btn.dataset.doneness === val) {
+          btn.className = 'doneness-opt p-2.5 rounded-xl border-2 border-[#C8102E] bg-red-50 text-[#C8102E] text-center text-xs font-bold transition';
+        } else {
+          btn.className = 'doneness-opt p-2.5 rounded-xl border-2 border-slate-200 text-center text-xs font-bold transition';
+        }
+      });
+    }
+
+    function selectSide(name, extra) {
+      builderState.side = name;
+      builderState.sideExtra = extra;
+      document.querySelectorAll('.side-opt').forEach(btn => {
+        if (btn.dataset.side === name) {
+          btn.className = 'side-opt w-full p-3 rounded-xl border-2 border-[#C8102E] bg-red-50 flex items-center justify-between text-xs font-bold transition';
+        } else {
+          btn.className = 'side-opt w-full p-3 rounded-xl border-2 border-slate-200 flex items-center justify-between text-xs font-bold transition';
+        }
+      });
+      updateBuilderPrice();
+    }
+
+    function toggleExclusion(excl) {
+      const idx = builderState.exclusions.indexOf(excl);
+      if (idx > -1) {
+        builderState.exclusions.splice(idx, 1);
+      } else {
+        builderState.exclusions.push(excl);
+      }
+      document.querySelectorAll('.excl-opt').forEach(btn => {
+        if (builderState.exclusions.includes(btn.dataset.excl)) {
+          btn.className = 'excl-opt p-2.5 rounded-xl border-2 border-[#C8102E] bg-red-50 text-[#C8102E] text-center text-xs font-bold transition';
+        } else {
+          btn.className = 'excl-opt p-2.5 rounded-xl border-2 border-slate-200 text-center text-xs font-bold transition';
+        }
+      });
+    }
+
+    function updateBuilderPrice() {
+      const total = builderState.item.price + (builderState.item.hasSide ? builderState.sideExtra : 0);
+      document.getElementById('builderTotalPrice').textContent = total;
+      document.getElementById('builderBtnPrice').textContent = total;
+    }
+
+    function addConfiguredItem() {
+      const item = builderState.item;
+      const details = [];
+      if (item.hasDoneness) details.push(`Cocción: ${builderState.doneness}`);
+      if (item.hasSide) details.push(`Guarnición: ${builderState.side}${builderState.sideExtra > 0 ? ` (+$${builderState.sideExtra})` : ''}`);
+      if (builderState.exclusions.length > 0) details.push(builderState.exclusions.join(', '));
+      const note = document.getElementById('builderNote').value.trim();
+      if (note) details.push(`Nota: ${note}`);
+
+      cart.push({
+        name: item.name,
+        price: item.price + (item.hasSide ? builderState.sideExtra : 0),
+        details
+      });
+
+      toggleModal('modalBuilder', false);
+      updateCartUI();
+      showToast(`✅ ${item.name} agregado a tu orden (Mesa 14)`);
+    }
+
+    function quickAdd(itemId) {
+      const item = menuItems.find(i => i.id === itemId);
+      if (!item) return;
+      cart.push({ name: item.name, price: item.price, details: ['Preparación estándar'] });
+      updateCartUI();
+      showToast(`✅ ${item.name} agregado a tu orden`);
+    }
+
+    function removeCartItem(index) {
+      cart.splice(index, 1);
+      updateCartUI();
+      renderCheckout();
+    }
+
+    function updateCartUI() {
+      const total = cart.reduce((acc, i) => acc + i.price, 0);
+      document.getElementById('cartBadge').textContent = cart.length;
+      const floatBtn = document.getElementById('floatingOrderBtn');
+      if (cart.length > 0) {
+        floatBtn.classList.remove('hidden');
+        floatBtn.classList.add('flex');
+        document.getElementById('floatingTotal').textContent = `$${total}`;
+      } else {
+        floatBtn.classList.add('hidden');
+        floatBtn.classList.remove('flex');
+      }
+    }
+
+    function openCheckout() {
+      renderCheckout();
+      toggleModal('modalCheckout', true);
+    }
+
+    function renderCheckout() {
+      const list = document.getElementById('cartList');
+      if (cart.length === 0) {
+        list.innerHTML = `<p class="text-xs text-slate-500 text-center py-6">Aún no has agregado platillos a la Mesa 14.</p>`;
+      } else {
+        list.innerHTML = cart.map((c, idx) => `
+          <div class="p-3 rounded-2xl border border-slate-200 bg-slate-50/70 flex justify-between items-start gap-2 card-surface">
+            <div>
+              <h4 class="text-xs font-extrabold">${c.name}</h4>
+              <p class="text-[11px] text-slate-600 mt-0.5 muted-text">${c.details.join(' · ')}</p>
+            </div>
+            <div class="text-right shrink-0">
+              <span class="text-xs font-extrabold text-[#C8102E] block">$${c.price}.00</span>
+              <button onclick="removeCartItem(${idx})" class="text-[10px] text-slate-400 hover:text-red-600 underline mt-1">Quitar</button>
+            </div>
+          </div>
+        `).join('');
+      }
+      updateSplitUI();
+    }
+
+    function changeSplit(delta) {
+      splitPeople = Math.min(8, Math.max(1, splitPeople + delta));
+      document.getElementById('splitCount').textContent = splitPeople;
+      updateSplitUI();
+    }
+
+    function updateSplitUI() {
+      const total = cart.reduce((acc, i) => acc + i.price, 0);
+      document.getElementById('checkoutTotal').textContent = `$${total.toFixed(2)} MXN`;
+      document.getElementById('splitAmount').textContent = `$${(total / splitPeople).toFixed(2)} MXN`;
+    }
+
+    function submitOrder(mode) {
+      if (cart.length === 0) {
+        showToast('⚠️ Agrega al menos un platillo antes de enviar.');
+        return;
+      }
+      toggleModal('modalCheckout', false);
+      if (mode === 'kds') {
+        showToast('🚀 ¡Comanda enviada a Cocina (KDS) para Mesa 14! Carlos R. fue notificado.');
+      } else {
+        showToast('📋 Orden guardada. Tu mesero Carlos R. acudirá a Mesa 14 para confirmarla.');
+      }
+      cart = [];
+      updateCartUI();
+    }
+
+    function callWaiter(isAllergy = false) {
+      if (isAllergy) {
+        showToast('🚨 Alerta prioritaria de alergia enviada a Carlos R. y Gerente de Cocina (Mesa 14).');
+      } else {
+        showToast('🔔 Alerta enviada: Tu mesero Carlos R. va en camino a la Mesa 14.');
+      }
+    }
+
+    function toggleLang() {
+      currentLang = currentLang === 'es' ? 'en' : 'es';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (i18n[currentLang][key]) el.textContent = i18n[currentLang][key];
+      });
+      renderMenu();
+      showToast(currentLang === 'es' ? 'Idioma: Español' : 'Language: English');
+    }
+
+    function toggleLargeText() {
+      const active = document.body.classList.toggle('large-text');
+      document.getElementById('statusLargeText').textContent = active ? 'Activado' : 'Desactivado';
+    }
+
+    function toggleHighContrast() {
+      const active = document.body.classList.toggle('high-contrast');
+      document.getElementById('statusHighContrast').textContent = active ? 'Activado' : 'Desactivado';
+    }
+
+    function toggleModal(id, forceState) {
+      const modal = document.getElementById(id);
+      if (typeof forceState === 'boolean') {
+        modal.classList.toggle('hidden', !forceState);
+      } else {
+        modal.classList.toggle('hidden');
+      }
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add('hidden'), 3800);
+    }
+
+    // Inicializar menú
+    renderMenu();
+  </script>
+</body>
+</html>
